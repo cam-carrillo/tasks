@@ -8,12 +8,13 @@ no server, database or JavaScript.
 1. `TASKS.md` changes, and the change reaches `main` on GitHub: a push, or a commit
    made on github.com.
 2. The workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) runs.
-   It checks out the repository with its whole history, runs the tests in `tests/`,
-   then runs `python3 build.py --out site`.
+   Its `build` job checks out the repository with its whole history, runs the tests
+   in `tests/`, then runs `python3 build.py --out site`.
 3. [`build.py`](code/build.md) reads `TASKS.md`, fills `template.html`, and writes
    `site/index.html`: one file with its CSS inline and nothing else to load.
-4. The workflow uploads `site/` and GitHub Pages publishes it at
-   https://cam-carrillo.github.io/tasks/, usually within a minute of the push.
+4. The `build` job uploads `site/`. Once it has finished, the `deploy` job has
+   GitHub Pages publish it at https://cam-carrillo.github.io/tasks/, usually within a
+   minute of the push.
 
 A failing test or build stops the run before step 4, so the page keeps its last
 good version. Each run is listed under the repository's Actions tab.
@@ -60,6 +61,10 @@ commit, as on the published page.
 - **The page didn't change after a push:** open the repository's Actions tab, then the
   failed run, to see which step failed. A "Set up Pages" failure that says
   `Get Pages site failed` means Pages isn't set to deploy from GitHub Actions.
+- **The `deploy` job failed:** use "Re-run failed jobs", which re-runs only that job,
+  or start a fresh run with "Run workflow". "Re-run all jobs" uploads a second copy
+  of the page into the same run, which the deploy step refuses. See
+  [PROBLEMS.md](../PROBLEMS.md).
 - **A task shows its date as text:** the date doesn't exist; `build.py` printed a
   warning with the line number.
 - **The build fails with `KeyError` or `Invalid placeholder`:** `template.html` has a

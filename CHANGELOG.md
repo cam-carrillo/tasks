@@ -9,6 +9,13 @@ All notable changes to this project are documented here. Format follows
 
 ---
 
+## [0.1.2] - 2026-12-08
+
+### Fixed
+- Publishing: the workflow builds and deploys in two jobs. The deploy no longer looks
+  for the page's upload before GitHub lists it, which failed the 0.1.1 run, and "Re-run
+  failed jobs" re-runs only the deploy (PROBLEMS.md).
+
 ## [0.1.1] - 2026-12-08
 
 ### Added

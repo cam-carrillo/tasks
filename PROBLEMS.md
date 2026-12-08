@@ -18,6 +18,28 @@ Each entry uses this shape:
 
 ---
 
+## 2026-12-08 — Publishing failed: no "github-pages" artifact, then two
+
+- **Symptom:** the run for the second push (0.1.1) failed at "Publish to GitHub
+  Pages" with `Found 0 artifact(s)` and `No artifacts named "github-pages" were found
+  for this workflow run`, though "Upload the page" had succeeded. "Re-run failed
+  jobs" failed as well, this time after `Found 2 artifact(s)`. The live page kept the
+  previous version throughout.
+- **Context:** `.github/workflows/pages.yml` as first written: one job that built,
+  uploaded (`actions/upload-pages-artifact@v5`) and deployed
+  (`actions/deploy-pages@v5`). githubstatus.com reported all systems operational.
+- **Root cause:** deploy-pages looked the artifact up about a second after the upload
+  finished, in the same job, and GitHub's artifact list didn't show it yet. The first
+  run's identical timing happened to work. Re-running a one-job workflow uploads a
+  second "github-pages" artifact into the same run, and deploy-pages refuses to choose
+  between two.
+- **Resolution:** split the workflow into a `build` job and a `deploy` job that needs
+  it, the layout GitHub's own Pages workflows use, and pushed that change (0.1.2),
+  which started a fresh run.
+- **Prevention:** the deploy job starts only after the build job has finished, and
+  "Re-run failed jobs" now re-runs only the deploy job. `docs/architecture.md` says
+  to use that, or a fresh run, and never "Re-run all jobs".
+
 ## 2026-12-08 — Headless Edge screenshots come out dark, and no narrower than about 500 px
 
 - **Symptom:** a screenshot taken with `--window-size=400,1500` showed the page cut off

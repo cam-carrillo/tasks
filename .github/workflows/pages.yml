@@ -19,11 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out, with the history the "Updated" date comes from
         uses: actions/checkout@v7
@@ -39,6 +36,18 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  # A job of its own, as in GitHub's Pages workflows. It starts once the upload is
+  # complete, so the page's artifact is listed by then, and "Re-run failed jobs"
+  # re-runs only this job, so a run never holds two "github-pages" artifacts,
+  # which deploy-pages refuses (PROBLEMS.md, 2026-12-08).
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

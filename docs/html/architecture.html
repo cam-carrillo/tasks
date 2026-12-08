@@ -250,12 +250,13 @@ no server, database or JavaScript.</p>
 <li><code>TASKS.md</code> changes, and the change reaches <code>main</code> on GitHub: a push, or a commit
    made on github.com.</li>
 <li>The workflow <a href="../.github/workflows/pages.yml"><code>.github/workflows/pages.yml</code></a> runs.
-   It checks out the repository with its whole history, runs the tests in <code>tests/</code>,
-   then runs <code>python3 build.py --out site</code>.</li>
+   Its <code>build</code> job checks out the repository with its whole history, runs the tests
+   in <code>tests/</code>, then runs <code>python3 build.py --out site</code>.</li>
 <li><a href="code/build.md"><code>build.py</code></a> reads <code>TASKS.md</code>, fills <code>template.html</code>, and writes
    <code>site/index.html</code>: one file with its CSS inline and nothing else to load.</li>
-<li>The workflow uploads <code>site/</code> and GitHub Pages publishes it at
-   https://cam-carrillo.github.io/tasks/, usually within a minute of the push.</li>
+<li>The <code>build</code> job uploads <code>site/</code>. Once it has finished, the <code>deploy</code> job has
+   GitHub Pages publish it at https://cam-carrillo.github.io/tasks/, usually within a
+   minute of the push.</li>
 </ol>
 <p>A failing test or build stops the run before step 4, so the page keeps its last
 good version. Each run is listed under the repository's Actions tab.</p>
@@ -323,6 +324,10 @@ commit, as on the published page.</p>
 <li><strong>The page didn't change after a push:</strong> open the repository's Actions tab, then the
   failed run, to see which step failed. A "Set up Pages" failure that says
   <code>Get Pages site failed</code> means Pages isn't set to deploy from GitHub Actions.</li>
+<li><strong>The <code>deploy</code> job failed:</strong> use "Re-run failed jobs", which re-runs only that job,
+  or start a fresh run with "Run workflow". "Re-run all jobs" uploads a second copy
+  of the page into the same run, which the deploy step refuses. See
+  <a href="../PROBLEMS.md">PROBLEMS.md</a>.</li>
 <li><strong>A task shows its date as text:</strong> the date doesn't exist; <code>build.py</code> printed a
   warning with the line number.</li>
 <li><strong>The build fails with <code>KeyError</code> or <code>Invalid placeholder</code>:</strong> <code>template.html</code> has a
