@@ -1,0 +1,44 @@
+# Tests the builder, builds the page from TASKS.md, and publishes it to GitHub
+# Pages on every push to main. The repository's Pages source must be "GitHub
+# Actions" (Settings > Pages), which docs/how-it-works.md sets up.
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A newer push waits instead of cancelling one midway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out, with the history the "Updated" date comes from
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Test the builder
+        run: python3 -m unittest discover -s tests -v
+      - name: Build site/index.html from TASKS.md
+        run: python3 build.py --out site
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

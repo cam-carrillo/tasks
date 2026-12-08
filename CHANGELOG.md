@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows
+[Keep a Changelog](https://keepachangelog.com/), and the project adheres to
+[Semantic Versioning](https://semver.org/). One entry is added on **every push**
+(Claude Rule #5), and the version is bumped to match (Rule #3).
+
+## [Unreleased]
+
+---
+
+## [0.1.0] - 2026-12-08
+
+### Added
+- `TASKS.md`: the task list the page is built from, with example tasks to replace.
+- `build.py`: builds `site/index.html` from `TASKS.md` using only the Python standard
+  library, and warns, with the line number, about a date that doesn't exist.
+- `template.html`: the page. Now shows its tasks as cards, where a date reads "since";
+  Done is quieter, with ticks and dates; other sections are plain lists. Dark or light
+  to match the reader's setting, laid out for phones too, with no JavaScript, and
+  kept out of search engines.
+- `.github/workflows/pages.yml`: tests, builds and publishes the page to GitHub Pages
+  on every push to `main`.
+- Tests for the parser and the page (`tests/`, standard-library `unittest`).
+- Documentation in `docs/`, with its generated HTML in `docs/html/`.

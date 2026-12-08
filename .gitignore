@@ -1,0 +1,5 @@
+# The built page: the GitHub Action builds its own copy on every push.
+site/
+
+__pycache__/
+*.pyc

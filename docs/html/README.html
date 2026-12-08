@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Documentation</title>
+<style>
+/* Claude Rules — dark documentation theme.
+   Inlined into generated HTML by md2html.py. Pygments code-token colors are
+   generated separately and inlined alongside this file. */
+
+:root {
+  --bg:        #0d1117;
+  --bg-elev:   #161b22;
+  --bg-code:   #1b2230;
+  --border:    #30363d;
+  --fg:        #c9d1d9;
+  --fg-muted:  #8b949e;
+  --heading:   #e6edf3;
+  --accent:    #58a6ff;
+  --accent-2:  #7ee787;
+  --warn:      #f0883e;
+  --danger:    #ff7b72;
+  --radius:    8px;
+  --maxw:      880px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading);
+  line-height: 1.25;
+  margin: 1.8em 0 0.6em;
+  font-weight: 600;
+}
+h1 { font-size: 2em; margin-top: 0; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+h5, h6 { font-size: .9em; color: var(--fg-muted); }
+
+p { margin: 0 0 1em; }
+
+/* Links */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Lists */
+ul, ol { margin: 0 0 1em; padding-left: 1.6em; }
+li { margin: 0.25em 0; }
+li > ul, li > ol { margin: 0.25em 0; }
+
+/* Inline + block code */
+code, pre, kbd, samp {
+  font-family: "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono",
+    Menlo, monospace;
+  font-size: 0.88em;
+}
+:not(pre) > code {
+  background: var(--bg-code);
+  color: var(--accent-2);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; border: none; padding: 0; color: inherit; }
+
+/* codehilite wrapper from python-markdown */
+.codehilite, .highlight {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 0 0 1em;
+  overflow-x: auto;
+}
+.codehilite pre, .highlight pre { border: none; margin: 0; background: none; }
+
+/* Blockquotes */
+blockquote {
+  margin: 0 0 1em;
+  padding: 0.2em 1em;
+  color: var(--fg-muted);
+  border-left: 4px solid var(--border);
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1em;
+  display: block;
+  overflow-x: auto;
+}
+th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+th { background: var(--bg-elev); color: var(--heading); font-weight: 600; }
+tr:nth-child(2n) td { background: var(--bg-elev); }
+
+/* Rules + images */
+hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+img { max-width: 100%; height: auto; }
+
+/* Table of contents (python-markdown [TOC]) */
+.toc {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  margin: 0 0 2em;
+}
+.toc ul { margin: 0; }
+
+/* Footer stamp */
+.doc-footer {
+  margin-top: 64px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: 0.8em;
+}
+
+/* Callout helpers (use blockquote starting with **Note:** etc. or raw HTML) */
+.callout { border-left: 4px solid var(--accent); background: var(--bg-elev);
+  padding: 0.6em 1em; border-radius: 6px; margin: 0 0 1em; }
+.callout.warn { border-left-color: var(--warn); }
+.callout.danger { border-left-color: var(--danger); }
+
+/* --- Pygments (monokai) --- */
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll, .highlight .hll { background-color: #49483e }
+.codehilite , .highlight { background: #272822; color: #F8F8F2 }
+.codehilite .c, .highlight .c { color: #959077 } /* Comment */
+.codehilite .err, .highlight .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc, .highlight .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g, .highlight .g { color: #F8F8F2 } /* Generic */
+.codehilite .k, .highlight .k { color: #66D9EF } /* Keyword */
+.codehilite .l, .highlight .l { color: #AE81FF } /* Literal */
+.codehilite .n, .highlight .n { color: #F8F8F2 } /* Name */
+.codehilite .o, .highlight .o { color: #FF4689 } /* Operator */
+.codehilite .x, .highlight .x { color: #F8F8F2 } /* Other */
+.codehilite .p, .highlight .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch, .highlight .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm, .highlight .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp, .highlight .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf, .highlight .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1, .highlight .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs, .highlight .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd, .highlight .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge, .highlight .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges, .highlight .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr, .highlight .gr { color: #F8F8F2 } /* Generic.Error */
+.codehilite .gh, .highlight .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi, .highlight .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go, .highlight .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp, .highlight .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs, .highlight .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu, .highlight .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt, .highlight .gt { color: #F8F8F2 } /* Generic.Traceback */
+.codehilite .kc, .highlight .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd, .highlight .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn, .highlight .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp, .highlight .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr, .highlight .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt, .highlight .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld, .highlight .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m, .highlight .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s, .highlight .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na, .highlight .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb, .highlight .nb { color: #F8F8F2 } /* Name.Builtin */
+.codehilite .nc, .highlight .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no, .highlight .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd, .highlight .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni, .highlight .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne, .highlight .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf, .highlight .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl, .highlight .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn, .highlight .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx, .highlight .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py, .highlight .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt, .highlight .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv, .highlight .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow, .highlight .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm, .highlight .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w, .highlight .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb, .highlight .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf, .highlight .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh, .highlight .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi, .highlight .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo, .highlight .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa, .highlight .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb, .highlight .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc, .highlight .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl, .highlight .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd, .highlight .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2, .highlight .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se, .highlight .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh, .highlight .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si, .highlight .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx, .highlight .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr, .highlight .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1, .highlight .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss, .highlight .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp, .highlight .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+.codehilite .fm, .highlight .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc, .highlight .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg, .highlight .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi, .highlight .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm, .highlight .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il, .highlight .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<main class="page">
+<h1 id="documentation">Documentation</h1>
+<p>Markdown is the <strong>source of truth</strong> for this project's documentation (Claude
+Rule #4). The dark-themed HTML under <code>docs/html/</code> is a generated build artifact:
+never edit it by hand; regenerate it with the md2html tool.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="editing-tasks.md">Editing the task list</a>: the format of <code>TASKS.md</code>, and how a
+  change gets published.</li>
+<li><a href="architecture.md">How it works</a>: from an edit to the published page, the files,
+  the one-time publishing setup, and troubleshooting.</li>
+<li><a href="code/build.md">build.py</a>: the builder's command line, data model, functions and
+  the HTML it writes.</li>
+</ul>
+<h2 id="regenerate-the-html">Regenerate the HTML</h2>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span><span class="s2">&quot;C:/Claude Rules/tools/md2html/md2html.py&quot;</span><span class="w"> </span>docs<span class="w"> </span>--all<span class="w"> </span>-o<span class="w"> </span>docs/html
+</code></pre></div>
+
+<p>The <code>pre-push</code> hook runs this on every push and blocks a push whose HTML was stale.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>One document per topic; keep files focused and cross-link with relative links.</li>
+<li>Document modules and public functions in <code>docs/code/</code> as they are written, not
+  retroactively (Rule #1).</li>
+<li>Diagrams are generated with the BlockDiagram-Tool and embedded as SVG/PNG
+  (Rule #7) rather than drawn in ASCII.</li>
+</ul>
+<div class="doc-footer">Generated from Markdown by md2html &middot; source of truth: <code>README.md</code></div>
+</main>
+</body>
+</html>
