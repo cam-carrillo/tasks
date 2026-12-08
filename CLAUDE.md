@@ -24,5 +24,7 @@ every push to `main`. See `docs/architecture.md`.
   only for the builder's placeholders. Before pushing, run
   `python -m unittest discover -s tests` and `python build.py`, and check the page at
   desktop and phone widths (PROBLEMS.md has the headless Edge method).
-- Every push follows Rules 3–5 (version bump, changelog entry, docs HTML), as the
-  pre-push hook enforces, task-only pushes included.
+- **Pushes:** one that changes only `TASKS.md` needs no version bump and no
+  changelog entry, because `.claude-rules.json` lists it under `content_only`
+  (DECISIONS.md, ADR-004). Any other push follows Rules 3–5 (version bump,
+  changelog entry, docs HTML), as the pre-push hook enforces.

@@ -9,6 +9,17 @@ All notable changes to this project are documented here. Format follows
 
 ---
 
+## [0.1.1] - 2026-12-08
+
+### Added
+- `.claude-rules.json` lists `TASKS.md` as content-only, so a push that changes only
+  the task list needs no version bump or changelog entry (Claude Rules 0.15.0;
+  DECISIONS.md, ADR-004).
+
+### Changed
+- `docs/editing-tasks.md` and `CLAUDE.md` say which pushes need a version bump and a
+  changelog entry.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

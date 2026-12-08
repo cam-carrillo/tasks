@@ -20,6 +20,29 @@ Each entry uses this shape:
 
 ---
 
+## ADR-004: Task-list pushes need no version bump or changelog entry
+
+- **Date:** 2026-12-08
+- **Status:** accepted
+- **Context:** Claude Rules 3 and 5 want every push to bump the version and add a
+  changelog entry, and the pre-push hook enforced that for task-list edits too. Most
+  pushes here change only `TASKS.md`, so the version would climb with every task
+  moved, and the changelog would fill with task updates that git already records.
+- **Decision:** `.claude-rules.json` lists `TASKS.md` under `content_only`, a setting
+  added to Claude Rules for this in 0.15.0. A push that changes only `TASKS.md` skips
+  the version and changelog checks; any other change in the push brings both back.
+- **Rationale:** the version and the changelog describe the site (the builder, the
+  template, the workflow), not the tasks. The rules stay in force for every change
+  to the site itself.
+- **Alternatives considered:** bumping and logging every push (noisy, and by hand two
+  extra steps per task update); pushing task edits with `SKIP_PREPUSH_GUARD=1` (the
+  hook's emergency bypass, which skips the docs check too and makes bypassing a
+  habit); leaving the hook out of this repository (loses the checks on code changes).
+- **Consequences:** the hook copied into this repository before Claude Rules 0.15.0
+  didn't know the setting, so it was reinstalled with `install-hooks.py --force`. On
+  another PC, pull Claude Rules 0.15.0 or later before installing this repository's
+  hook. The history of `TASKS.md` is in git, not in `CHANGELOG.md`.
+
 ## ADR-003: A public repository, with the page kept out of search engines
 
 - **Date:** 2026-12-08
@@ -92,8 +115,8 @@ Each entry uses this shape:
   link); a web app with an edit form (a backend and database to host and maintain);
   a company server or intranet (needs IT).
 - **Consequences:** anyone with the link can read the page, so nothing confidential
-  goes in `TASKS.md`. The page is only as current as the file. Each push still
-  follows Claude Rules 3–5, task-only pushes included.
+  goes in `TASKS.md`. The page is only as current as the file. Pushes follow Claude
+  Rules 3–5, except those that change only `TASKS.md` (ADR-004).
 
 ---
 

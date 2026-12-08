@@ -351,14 +351,17 @@ only to the page's design doesn't move it.</p>
 
 <p>writes <code>site/index.html</code>; open it in a browser. Any warnings name the line.</p>
 <h2 id="publishing-a-change">Publishing a change</h2>
-<p>Commit and push to <code>main</code>. The pre-push hook in this repository (Claude Rules 3–5)
-also wants each push to bump <code>VERSION</code> and add a <code>CHANGELOG.md</code> entry:</p>
+<p>Commit and push to <code>main</code>. A push that changes only <code>TASKS.md</code> needs nothing more:
+<code>.claude-rules.json</code> lists it as content-only, so the pre-push hook asks for no
+version bump and no changelog entry. A push that changes any other file (the design,
+the builder, the docs) needs both, as Claude Rules 3 and 5 require: a bump,</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span><span class="s2">&quot;C:/Claude Rules/tools/versioning/bump_version.py&quot;</span><span class="w"> </span>patch
 </code></pre></div>
 
-<p>Claude Code does both when it pushes for you. Editing <code>TASKS.md</code> on github.com, from
-a phone say, works too: committing there publishes the page the same way. Pull before
-your next local change.</p>
+<p>and a dated entry in <code>CHANGELOG.md</code>. Claude Code does both when it pushes such a
+change for you.</p>
+<p>Editing <code>TASKS.md</code> on github.com, from a phone say, works too: committing there
+publishes the page the same way. Pull before your next local change.</p>
 <h2 id="keep-it-public-safe">Keep it public-safe</h2>
 <p>Anyone with the page's link can read it, and anyone can read <code>TASKS.md</code> and its
 history in the public repository. Keep confidential detail out of it: customer names,

@@ -85,16 +85,20 @@ writes `site/index.html`; open it in a browser. Any warnings name the line.
 
 ## Publishing a change
 
-Commit and push to `main`. The pre-push hook in this repository (Claude Rules 3–5)
-also wants each push to bump `VERSION` and add a `CHANGELOG.md` entry:
+Commit and push to `main`. A push that changes only `TASKS.md` needs nothing more:
+`.claude-rules.json` lists it as content-only, so the pre-push hook asks for no
+version bump and no changelog entry. A push that changes any other file (the design,
+the builder, the docs) needs both, as Claude Rules 3 and 5 require: a bump,
 
 ```bash
 python "C:/Claude Rules/tools/versioning/bump_version.py" patch
 ```
 
-Claude Code does both when it pushes for you. Editing `TASKS.md` on github.com, from
-a phone say, works too: committing there publishes the page the same way. Pull before
-your next local change.
+and a dated entry in `CHANGELOG.md`. Claude Code does both when it pushes such a
+change for you.
+
+Editing `TASKS.md` on github.com, from a phone say, works too: committing there
+publishes the page the same way. Pull before your next local change.
 
 ## Keep it public-safe
 
