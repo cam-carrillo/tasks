@@ -9,6 +9,14 @@ All notable changes to this project are documented here. Format follows
 
 ---
 
+## [0.2.1] - 2026-12-08
+
+### Fixed
+- The background's traces spread evenly from the top of the window to the bottom.
+  Before, they could bunch up and leave a band empty.
+- The background takes its size from its own box, the full window height, so a phone's
+  address bar coming and going no longer changes it.
+
 ## [0.2.0] - 2026-12-08
 
 ### Changed

@@ -87,7 +87,7 @@ code {
 }
 
 /* The animation sits behind everything: full strength at the sides, faint behind
-   the reading column. The script sets its height. */
+   the reading column. */
 .fx {
   position: fixed;
   top: 0;
@@ -299,15 +299,15 @@ $sections
   }
 
   /* Traces run left to right along a 22 px grid, with 45-degree jogs, and vias
-     at some of their corners. */
+     at some of their corners. Each starts on a random row of its own band of
+     rows, so they spread over the whole height. */
   function build() {
     traces = [];
-    var rows = Math.floor(h / STEP), used = {};
+    var rows = Math.floor(h / STEP);
     var count = Math.max(6, Math.round(rows * 0.45));
     for (var i = 0; i < count; i++) {
-      var row, tries = 0;
-      do { row = 1 + Math.floor(Math.random() * (rows - 1)); } while (used[row] && ++tries < 20);
-      used[row] = true;
+      var lo = 1 + Math.floor(i * (rows - 1) / count), hi = 1 + Math.floor((i + 1) * (rows - 1) / count);
+      var row = lo + Math.floor(Math.random() * Math.max(1, hi - lo));
       var x = -STEP, y = row * STEP, pts = [[x, y]];
       while (x < w + STEP) {
         x += STEP * Math.floor(rand(2, 7));
@@ -387,16 +387,16 @@ $sections
     });
   }
 
+  /* The canvas's own box, 100% by 100vh: on a phone, 100vh is the tallest the
+     window gets, so the address bar coming and going changes nothing. */
   function resize() {
-    var nw = window.innerWidth, nh = window.innerHeight;
+    var box = canvas.getBoundingClientRect();
+    var nw = Math.round(box.width), nh = Math.round(box.height);
     var nd = Math.min(window.devicePixelRatio || 1, 1.5);
-    // A window that only got shorter (a phone's address bar appearing) keeps its drawing.
-    if (nw === w && nd === dpr && nh <= h) return;
-    h = nw === w && nd === dpr ? Math.max(h, nh) : nh;
-    w = nw; dpr = nd;
+    if (nw === w && nh === h && nd === dpr) return;
+    w = nw; h = nh; dpr = nd;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
-    canvas.style.height = h + "px";
     build(); drawLayer(); draw(0);
   }
 
