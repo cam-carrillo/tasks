@@ -9,6 +9,21 @@ All notable changes to this project are documented here. Format follows
 
 ---
 
+## [0.2.0] - 2026-12-08
+
+### Changed
+- The page wears the green theme of carrilloindustries.com (DECISIONS.md, ADR-005):
+  - its colours, in light and dark;
+  - Archivo for the name, IBM Plex Sans for text, and IBM Plex Mono for section labels,
+    dates and code, from Google Fonts;
+  - square corners and teal square bullets;
+  - Now cards like the site's Engineering card.
+
+### Added
+- A background animation: circuit-board traces with signal pulses running along them,
+  faint behind the reading column. It draws a still frame for readers who turn motion
+  off, stops while the tab is hidden, and isn't printed.
+
 ## [0.1.2] - 2026-12-08
 
 ### Fixed

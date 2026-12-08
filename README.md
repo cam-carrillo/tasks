@@ -30,7 +30,7 @@ writes `site/index.html`; open it in a browser.
 |---|---|
 | `TASKS.md` | The task list. The only file an update touches. |
 | `build.py` | Builds `site/index.html` from `TASKS.md`, with the Python standard library only. |
-| `template.html` | The page's HTML and CSS. |
+| `template.html` | The page's HTML, CSS and background animation, in the green theme of carrilloindustries.com. |
 | `tests/` | Tests for `build.py`: `python -m unittest discover -s tests`. |
 | `.github/workflows/pages.yml` | Tests, builds and publishes the page on every push to `main`. |
 | `docs/` | Documentation. `docs/html/` is generated from it. |

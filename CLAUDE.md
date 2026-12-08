@@ -20,8 +20,11 @@ every push to `main`. See `docs/architecture.md`.
   customer names, anything under NDA, personal matters, credentials. Ask when unsure.
 - **No Jira.** Cam chose not to feed this site from Jira (2026-12-08). Don't add a
   Jira import or sync unless asked.
-- **Design changes** go in `template.html` and `build.py`. `template.html` may use `$`
-  only for the builder's placeholders. Before pushing, run
+- **Design changes** go in `template.html` and `build.py`. The look is the green theme
+  of carrilloindustries.com, Cam's own site (DECISIONS.md, ADR-005); keep it unless
+  asked, and keep that site's name and logo off the page. `template.html` may use `$`
+  only for the builder's placeholders, so its script uses no template literals. Before
+  pushing, run
   `python -m unittest discover -s tests` and `python build.py`, and check the page at
   desktop and phone widths (PROBLEMS.md has the headless Edge method).
 - **Pushes:** one that changes only `TASKS.md` needs no version bump and no

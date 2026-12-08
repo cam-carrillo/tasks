@@ -346,7 +346,8 @@ time. A line it couldn't use as written, such as a date that doesn't exist, give
 <h2 id="the-templates-placeholders">The template's placeholders</h2>
 <p><code>build.py</code> fills <code>template.html</code> with Python's <code>string.Template</code>, which reads every
 <code>$word</code> as a placeholder. The template uses these, and no other <code>$</code> anywhere, comments
-included:</p>
+and the background animation's script included, so the script uses no template
+literals:</p>
 <table>
 <thead>
 <tr>

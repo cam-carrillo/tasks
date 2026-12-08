@@ -44,7 +44,8 @@ time. A line it couldn't use as written, such as a date that doesn't exist, give
 
 `build.py` fills `template.html` with Python's `string.Template`, which reads every
 `$word` as a placeholder. The template uses these, and no other `$` anywhere, comments
-included:
+and the background animation's script included, so the script uses no template
+literals:
 
 | Placeholder | Filled with |
 |---|---|

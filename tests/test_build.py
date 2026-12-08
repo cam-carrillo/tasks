@@ -130,6 +130,13 @@ class RenderTests(unittest.TestCase):
         self.assertIn('<time datetime="2026-12-08T09:30+00:00">Dec 8, 2026</time>', out)
         self.assertIn(">CC<", out)
 
+    def test_page_has_the_theme_fonts_and_background_animation(self):
+        out = render("# Cam\n## Now\n- Doing it\n")
+        self.assertIn('<canvas class="fx" aria-hidden="true"></canvas>', out)
+        self.assertIn("family=Archivo", out)
+        self.assertIn("--accent: #4FA393;", out)
+        self.assertIn("prefers-reduced-motion: reduce", out)
+
     def test_a_date_in_now_reads_since(self):
         out = render("## Now\n- 2026-12-01 Bring-up\n## Next\n- 2026-12-20 Review\n")
         self.assertIn('datetime="2026-12-01">since Dec 1</time>', out)

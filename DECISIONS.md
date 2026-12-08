@@ -20,6 +20,51 @@ Each entry uses this shape:
 
 ---
 
+## ADR-005: The green theme of carrilloindustries.com, with its circuit-trace animation behind the page
+
+- **Date:** 2026-12-08
+- **Status:** accepted
+- **Context:** Cam asked for the green theme of carrilloindustries.com, Cam's own site,
+  and for an animation in the page's background. On that site the green theme is the
+  Engineering card:
+  - its palette, in light and dark sets of custom properties;
+  - Archivo for headings, IBM Plex Sans for text, and IBM Plex Mono for small uppercase
+    labels;
+  - square corners and square teal bullets;
+  - a canvas animation of circuit-board traces with signal pulses running along them
+    (`assets/splash-fx.js`).
+- **Decision:** `template.html` takes the site's palette (dark by default, light by the
+  reader's setting), its fonts from Google Fonts, and its square shapes and mono labels;
+  the Now cards look like the Engineering card. A canvas behind the page draws the same
+  kind of traces and pulses, rewritten for a whole page:
+  - the traces are drawn once per window size, and each frame only moves the pulses, at
+    30 frames a second;
+  - a CSS mask keeps it at full strength at the sides and at 30% behind the reading column;
+  - it draws a still frame with `prefers-reduced-motion`, stops while the tab is hidden,
+    and is left out of print.
+
+  The Carrillo Industries name and logo are not on the page.
+- **Rationale:** it's what Cam asked for, and the traces suit an electrical engineer's
+  page. Rewriting the animation for a page background, rather than loading the site's
+  script, keeps the page in one file and lets it pause, mask itself and cap its frame
+  rate.
+- **Alternatives considered:**
+  - colours only: the theme is as much its type and shapes;
+  - traces drawn as an SVG at build time, with the pulses moved by CSS: no JavaScript,
+    but the traces can't be regenerated for each window size, and the fading tails
+    can't be drawn;
+  - loading `assets/splash-fx.js` from carrilloindustries.com: a dependency on another
+    site, and written for a card, not a page.
+- **Consequences:**
+  - The page now has one inline script, so ADR-002's "no JavaScript" no longer holds.
+    The page reads the same without it.
+  - Each visit loads the fonts from Google Fonts, which sees the reader's IP address.
+    Where they're blocked, system fonts stand in.
+  - The script, like the rest of `template.html`, must not contain `$`, so it uses no
+    template literals.
+  - In light mode, small grey text uses `#586A6E`, a shade darker than the site's
+    `#64767A`, for 4.6:1 contrast on the light ground.
+
 ## ADR-004: Task-list pushes need no version bump or changelog entry
 
 - **Date:** 2026-12-08
@@ -69,7 +114,7 @@ Each entry uses this shape:
 ## ADR-002: A small purpose-built parser, standard library only, no JavaScript
 
 - **Date:** 2026-12-08
-- **Status:** accepted
+- **Status:** accepted; "no JavaScript" superseded by ADR-005
 - **Context:** the task file has to be easy to edit by hand and by Claude Code, read
   well as a list when viewed on GitHub, and build in GitHub Actions with nothing to
   install. The page has to show readers how current it is.

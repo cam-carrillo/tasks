@@ -244,7 +244,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main class="page">
 <h1 id="how-it-works">How it works</h1>
 <p>The site is one static page, built from <code>TASKS.md</code> and published by GitHub. It has
-no server, database or JavaScript.</p>
+no server or database. One small script in the page draws the background
+animation, and the page reads the same without it.</p>
 <h2 id="from-an-edit-to-the-published-page">From an edit to the published page</h2>
 <ol>
 <li><code>TASKS.md</code> changes, and the change reaches <code>main</code> on GitHub: a push, or a commit
@@ -253,7 +254,8 @@ no server, database or JavaScript.</p>
    Its <code>build</code> job checks out the repository with its whole history, runs the tests
    in <code>tests/</code>, then runs <code>python3 build.py --out site</code>.</li>
 <li><a href="code/build.md"><code>build.py</code></a> reads <code>TASKS.md</code>, fills <code>template.html</code>, and writes
-   <code>site/index.html</code>: one file with its CSS inline and nothing else to load.</li>
+   <code>site/index.html</code>: one file with its CSS and script inline. The only other thing
+   it loads is its fonts, from Google Fonts.</li>
 <li>The <code>build</code> job uploads <code>site/</code>. Once it has finished, the <code>deploy</code> job has
    GitHub Pages publish it at https://cam-carrillo.github.io/tasks/, usually within a
    minute of the push.</li>
@@ -279,7 +281,7 @@ good version. Each run is listed under the repository's Actions tab.</p>
 </tr>
 <tr>
 <td><code>template.html</code></td>
-<td>The page's HTML and CSS, with <code>$</code> placeholders that <code>build.py</code> fills.</td>
+<td>The page's HTML, CSS and background animation, with <code>$</code> placeholders that <code>build.py</code> fills.</td>
 </tr>
 <tr>
 <td><code>tests/test_build.py</code></td>
@@ -303,9 +305,20 @@ good version. Each run is listed under the repository's Actions tab.</p>
 <li><strong>The repository:</strong> public, so <code>TASKS.md</code> and every past version of it can be read on
   GitHub, and the repository is listed on Cam's profile. GitHub's free plan doesn't
   publish Pages from a private repository (DECISIONS.md, ADR-003).</li>
-<li><strong>The look:</strong> dark or light to match each reader's system setting, and laid out for
-  phone widths as well as desktop.</li>
 </ul>
+<h2 id="the-look">The look</h2>
+<p>The page wears the green theme of carrilloindustries.com (DECISIONS.md, ADR-005):</p>
+<ul>
+<li>its colours, dark or light to match each reader's system setting;</li>
+<li>Archivo for the name, IBM Plex Sans for text, and IBM Plex Mono for section labels,
+  dates and code, from Google Fonts;</li>
+<li>square corners and teal square bullets, with Now cards like the site's Engineering card;</li>
+<li>circuit-board traces with signal pulses running along them, behind the page: full
+  strength at the sides, faint behind the text.</li>
+</ul>
+<p>The animation draws one still frame for readers whose system asks for less motion. It
+stops while the tab is hidden and isn't printed. The layout works at phone widths as
+well as on a desktop.</p>
 <h2 id="publishing-setup-done-once">Publishing setup (done once)</h2>
 <ul>
 <li>The GitHub repository <code>cam-carrillo/tasks</code>, with <code>main</code> as its only branch.</li>
@@ -330,6 +343,10 @@ commit, as on the published page.</p>
   <a href="../PROBLEMS.md">PROBLEMS.md</a>.</li>
 <li><strong>A task shows its date as text:</strong> the date doesn't exist; <code>build.py</code> printed a
   warning with the line number.</li>
+<li><strong>The background doesn't move:</strong> the reader's system asks for reduced motion, or
+  JavaScript is off. Either way the page reads the same.</li>
+<li><strong>The fonts look plain:</strong> Google Fonts is blocked or slow on that network, and system
+  fonts stand in.</li>
 <li><strong>The build fails with <code>KeyError</code> or <code>Invalid placeholder</code>:</strong> <code>template.html</code> has a
   <code>$</code> that isn't one of the builder's placeholders. See
   <a href="../PROBLEMS.md">PROBLEMS.md</a>.</li>
